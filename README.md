@@ -4,12 +4,14 @@ Adopt Me is **not yet a production-ready adoption agency**. Public listings and 
 
 ## Run locally
 
-Requires Node.js 20 or newer.
+Requires Node.js 22.22.2 or newer (or a compatible newer LTS release).
 
 ```sh
 npm ci
 npm run dev
 npm run build
+npm test
+npm run test:ui
 ```
 
 ## Rollout checklist
@@ -43,3 +45,9 @@ The second migration adds private inquiries and was applied to the connected Sup
 The `APPLICATIONS_ENABLED` server setting defaults to off. Before enabling, create an approved published privacy policy; configure Cloudflare Turnstile for the exact production hostname and action `adoption_inquiry`; configure an effective server/edge rate limit, monitoring, retention and deletion process; and complete a security and legal review. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, `APPLICATION_ALLOWED_HOSTNAME`, `VITE_TURNSTILE_SITE_KEY`, and `VITE_PRIVACY_POLICY_URL` in Vercel for the chosen environment. The service role and Turnstile secret are **server-only**; never add them to Vite-prefixed variables or Git. The site key and policy URL must also be present at build time. Only then set `APPLICATIONS_ENABLED=true`, redeploy, and test with provider test credentials and a staging database before live use. An inquiry does not reserve a pet or initiate payment.
 
 The admin Operations section is a setup guide and local social-copy tool, not a live integration-status monitor. Payments, voice, notifications, social account linking/publishing, and media uploads remain unimplemented.
+
+## Interactive learning simulator
+
+Open `/demo` to explore a fictional, self-contained adoption workflow. It includes sample pets, inquiries and review, successful/failed payments and refunds, a scripted call, a social content queue, and a local activity timeline. Reset starts over. State is stored only in the current browser tab's `sessionStorage`; if browser storage is unavailable, state lasts only until reload. The demo uses fixed fictional identities and makes no calls to the real database, payment, phone, blockchain, or social APIs. It is not a test of those integrations or of real-world compliance. Do not use real customer or pet data in it.
+
+The simulator and real site are separate: `/demo` dynamically loads only its own UI and engine. Generated pet images are illustrative. Production inquiries, payments, and other integrations remain subject to the setup and launch gates above.
